@@ -3,30 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Momentus Shift – Preview</title>
+    <title>Momentus Shift – Preview v2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --color-primary: #1a2f4b;
-            --color-primary-light: #2d4a6b;
-            --color-accent: #e8a33d;
-            --color-accent-hover: #d4941f;
-            --color-bg: #faf9f7;
+            --color-bg: #ffffff;
+            --color-bg-alt: #f2f2f2;
+            --color-bg-teal-light: #d8e3e5;
             --color-surface: #ffffff;
-            --color-text: #2d2d2d;
-            --color-text-light: #6b6b6b;
-            --color-border: #e5e2dd;
-            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --color-primary: #2f7f8f;
+            --color-primary-dark: #00454a;
+            --color-primary-light: #4aa3b4;
+            --color-primary-lighter: #7abbc8;
+            --color-text: #0b0f14;
+            --color-text-secondary: #3d4953;
+            --color-text-light: #6b7280;
+            --color-border: #e6e6e6;
+            --color-border-light: #f0f0f0;
+            --color-gear-1: #d8e3e5;
+            --color-gear-2: #4aa3b4;
+            --color-gear-3: #1e3a5f;
+            --color-gear-4: #0b0f14;
+            --font-serif: 'Source Serif 4', 'Georgia', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             --text-xs: 0.75rem;
             --text-sm: 0.875rem;
             --text-base: 1rem;
             --text-lg: 1.125rem;
             --text-xl: 1.25rem;
             --text-2xl: 1.5rem;
-            --text-3xl: 1.75rem;
-            --text-4xl: 2rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
             --space-1: 0.25rem;
             --space-2: 0.5rem;
             --space-3: 0.75rem;
@@ -35,75 +45,70 @@
             --space-8: 2rem;
             --space-12: 3rem;
             --space-16: 4rem;
+            --space-20: 5rem;
             --max-width: 1100px;
             --radius: 8px;
-            --radius-lg: 12px;
-            --shadow: 0 1px 3px rgba(0,0,0,0.08);
-            --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { font-size: 16px; scroll-behavior: smooth; }
         body {
-            font-family: var(--font-family);
-            font-size: var(--text-base);
-            line-height: 1.6;
-            color: var(--color-text);
-            background-color: var(--color-bg);
-            -webkit-font-smoothing: antialiased;
+            font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.6;
+            color: var(--color-text); background-color: var(--color-bg); -webkit-font-smoothing: antialiased;
         }
         img { max-width: 100%; height: auto; display: block; }
         a { color: var(--color-primary); text-decoration: none; transition: color 0.2s; }
-        a:hover { color: var(--color-accent); }
+        a:hover { color: var(--color-primary-dark); }
         h1, h2, h3, h4, h5, h6 {
-            font-weight: 700; line-height: 1.3;
-            color: var(--color-primary); margin-bottom: var(--space-4);
+            font-family: var(--font-serif); font-weight: 700; line-height: 1.2;
+            color: var(--color-text); margin-bottom: var(--space-4);
         }
-        h1 { font-size: var(--text-3xl); }
-        h2 { font-size: var(--text-2xl); }
-        h3 { font-size: var(--text-xl); }
+        h1 { font-size: var(--text-4xl); }
+        h2 { font-size: var(--text-3xl); }
+        h3 { font-size: var(--text-xl); font-family: var(--font-sans); font-weight: 600; }
+        h4 { font-size: var(--text-lg); font-family: var(--font-sans); font-weight: 600; }
         p { margin-bottom: var(--space-4); }
+        .eyebrow {
+            font-size: var(--text-sm); font-style: italic; color: var(--color-primary);
+            font-weight: 500; margin-bottom: var(--space-3); display: block;
+        }
         .container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-6); }
-        .section { padding: var(--space-12) 0; }
+        .section { padding: var(--space-16) 0; }
+        .section-alt { background: var(--color-bg-alt); }
         
         /* Preview banner */
         .preview-banner {
-            background: var(--color-accent);
-            color: white;
-            text-align: center;
-            padding: var(--space-3);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            position: sticky;
-            top: 0;
-            z-index: 200;
+            background: var(--color-primary); color: white; text-align: center;
+            padding: var(--space-3); font-size: var(--text-sm); font-weight: 600;
+            position: sticky; top: 0; z-index: 200;
         }
         
         /* Header */
         .site-header {
-            background: var(--color-surface);
-            border-bottom: 1px solid var(--color-border);
-            position: sticky;
-            top: 42px;
-            z-index: 100;
-            box-shadow: var(--shadow);
+            background: var(--color-surface); border-bottom: 1px solid var(--color-border-light);
+            position: sticky; top: 42px; z-index: 100;
         }
-        .header-inner {
-            display: flex; align-items: center; justify-content: space-between; height: 64px;
-        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
         .site-logo {
-            font-size: var(--text-xl); font-weight: 800;
-            color: var(--color-primary); display: flex; align-items: center; gap: var(--space-2);
+            font-family: var(--font-sans); font-size: var(--text-xl); font-weight: 800;
+            color: var(--color-text); letter-spacing: 0.05em; display: flex; align-items: center; gap: var(--space-2);
         }
-        .main-nav ul { display: flex; align-items: center; gap: var(--space-6); list-style: none; }
+        .site-logo::before { content: '↻'; color: var(--color-primary); font-size: var(--text-2xl); }
+        .main-nav ul { display: flex; align-items: center; gap: var(--space-8); list-style: none; }
         .main-nav a {
-            font-size: var(--text-sm); font-weight: 500;
-            color: var(--color-text); padding: var(--space-2) 0; position: relative;
+            font-size: var(--text-sm); font-weight: 500; color: var(--color-text-secondary);
+            padding: var(--space-2) 0; transition: color 0.2s;
         }
         .main-nav a:hover, .main-nav .current-menu-item a { color: var(--color-primary); }
-        .main-nav .current-menu-item a::after {
-            content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-            height: 2px; background: var(--color-accent);
+        .main-nav .nav-cta {
+            background: var(--color-primary); color: white !important;
+            padding: var(--space-2) var(--space-6) !important;
+            border-radius: var(--radius-full); font-weight: 600 !important;
         }
+        .main-nav .nav-cta:hover { background: var(--color-primary-dark); }
         .main-nav .menu-item-has-children { position: relative; }
         .main-nav .sub-menu {
             display: none; position: absolute; top: 100%; left: 0;
@@ -112,127 +117,223 @@
             min-width: 200px; padding: var(--space-2) 0; flex-direction: column; gap: 0;
         }
         .main-nav .menu-item-has-children:hover .sub-menu { display: flex; }
-        .main-nav .sub-menu a { display: block; padding: var(--space-2) var(--space-4); font-size: var(--text-sm); }
-        .main-nav .sub-menu a:hover { background: var(--color-bg); }
-        .nav-cta {
-            background: var(--color-accent); color: white !important;
-            padding: var(--space-2) var(--space-4) !important;
-            border-radius: var(--radius); font-weight: 600 !important;
-        }
-        .nav-cta:hover { background: var(--color-accent-hover); }
+        .main-nav .sub-menu a { display: block; padding: var(--space-2) var(--space-4); }
+        .main-nav .sub-menu a:hover { background: var(--color-bg-alt); }
         
         /* Buttons */
         .btn {
-            display: inline-block; padding: var(--space-3) var(--space-6);
-            font-size: var(--text-sm); font-weight: 600;
-            border-radius: var(--radius); transition: all 0.2s; cursor: pointer; border: none;
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            padding: var(--space-3) var(--space-6); font-size: var(--text-sm); font-weight: 600;
+            font-family: var(--font-sans); border-radius: var(--radius-full);
+            transition: all 0.2s; cursor: pointer; border: none;
         }
         .btn-primary { background: var(--color-primary); color: white; }
-        .btn-primary:hover { background: var(--color-primary-light); color: white; }
-        .btn-accent { background: var(--color-accent); color: white; }
-        .btn-accent:hover { background: var(--color-accent-hover); color: white; }
-        .btn-outline { background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
-        .btn-outline:hover { background: var(--color-primary); color: white; }
+        .btn-primary:hover { background: var(--color-primary-dark); color: white; }
+        .btn-outline { background: transparent; color: var(--color-text); border: 1px solid var(--color-text); }
+        .btn-outline:hover { background: var(--color-text); color: white; }
+        .btn-lg { padding: var(--space-4) var(--space-8); font-size: var(--text-base); }
         
         /* Hero */
-        .hero {
-            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-            color: white; padding: var(--space-16) 0;
-        }
-        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: center; }
-        .hero-content h1 { color: white; font-size: var(--text-4xl); margin-bottom: var(--space-4); }
-        .hero-subtitle { font-size: var(--text-lg); color: rgba(255,255,255,0.9); margin-bottom: var(--space-8); }
+        .hero { display: grid; grid-template-columns: 55% 45%; min-height: 500px; background: var(--color-bg-alt); }
+        .hero-content { padding: var(--space-20) var(--space-12); display: flex; flex-direction: column; justify-content: center; }
+        .hero-content h1 { font-size: var(--text-5xl); line-height: 1.15; margin-bottom: var(--space-6); max-width: 500px; }
+        .hero-subtitle { font-size: var(--text-lg); color: var(--color-text-secondary); margin-bottom: var(--space-8); max-width: 450px; }
         .hero-buttons { display: flex; gap: var(--space-4); }
         .hero-image {
-            background: rgba(255,255,255,0.1);
-            border-radius: var(--radius-lg);
-            aspect-ratio: 4/3;
-            display: flex; align-items: center; justify-content: center;
-            color: rgba(255,255,255,0.5); font-size: var(--text-sm);
+            background: var(--color-bg-alt); display: flex; align-items: center; justify-content: center;
+            color: var(--color-text-light); font-size: var(--text-sm);
         }
         
-        /* Grid & Cards */
+        /* Logo strip */
+        .logo-strip { padding: var(--space-8) 0; border-bottom: 1px solid var(--color-border-light); }
+        .logo-strip-inner { display: flex; align-items: center; justify-content: center; gap: var(--space-12); flex-wrap: wrap; }
+        
+        /* Section header */
+        .section-header { margin-bottom: var(--space-12); max-width: 700px; }
+        .section-header.centered { text-align: center; margin-left: auto; margin-right: auto; }
+        .section-header h2 { margin-bottom: var(--space-3); }
+        .section-header p { color: var(--color-text-secondary); font-size: var(--text-lg); }
+        
+        /* Grid */
         .grid { display: grid; gap: var(--space-6); }
         .grid-2 { grid-template-columns: repeat(2, 1fr); }
         .grid-3 { grid-template-columns: repeat(3, 1fr); }
-        .card {
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        
+        /* Forløb cards */
+        .forloeb-card {
             background: var(--color-surface); border: 1px solid var(--color-border);
-            border-radius: var(--radius-lg); padding: var(--space-6);
-            transition: box-shadow 0.2s, transform 0.2s;
+            border-radius: var(--radius-lg); padding: var(--space-8);
+            display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s;
         }
-        .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-        .card-icon {
-            width: 48px; height: 48px; background: var(--color-bg);
-            border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
-            font-size: var(--text-2xl); margin-bottom: var(--space-4);
+        .forloeb-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+        .forloeb-card-header {
+            background: var(--color-primary); color: white;
+            margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) var(--space-6);
+            padding: var(--space-6) var(--space-8); border-radius: var(--radius-lg) var(--radius-lg) 0 0;
         }
-        .card h3 { margin-bottom: var(--space-2); }
-        .card p { font-size: var(--text-sm); color: var(--color-text-light); margin-bottom: 0; }
+        .forloeb-card-header h3 { color: white; font-family: var(--font-sans); font-size: var(--text-lg); margin-bottom: var(--space-1); }
+        .forloeb-card-header p { color: rgba(255,255,255,0.8); font-size: var(--text-sm); margin: 0; }
+        .forloeb-card ul { list-style: none; margin-bottom: var(--space-6); flex-grow: 1; }
+        .forloeb-card li {
+            padding: var(--space-2) 0; padding-left: var(--space-6); position: relative;
+            font-size: var(--text-sm); color: var(--color-text-secondary);
+        }
+        .forloeb-card li::before { content: '✓'; position: absolute; left: 0; color: var(--color-primary); font-weight: 700; }
+        .gear-progress { margin-bottom: var(--space-4); }
+        .gear-progress-bar { display: flex; gap: 4px; margin-bottom: var(--space-2); }
+        .gear-segment { height: 6px; flex: 1; border-radius: var(--radius-full); background: var(--color-border); }
+        .gear-segment.filled { background: var(--color-primary); }
+        .gear-progress-label { font-size: var(--text-xs); color: var(--color-text-light); }
+        .forloeb-price { font-size: var(--text-sm); color: var(--color-text-light); padding-top: var(--space-4); border-top: 1px solid var(--color-border-light); }
         
-        /* Section header */
-        .section-header { text-align: center; margin-bottom: var(--space-8); }
-        .section-header h2 { margin-bottom: var(--space-2); }
-        .section-header p { color: var(--color-text-light); max-width: 600px; margin: 0 auto; }
-        
-        /* Testimonials */
-        .testimonial {
-            background: var(--color-surface); border-left: 4px solid var(--color-accent);
-            padding: var(--space-6); border-radius: 0 var(--radius) var(--radius) 0;
+        /* Step cards */
+        .step-card { text-align: center; padding: var(--space-6); }
+        .step-number {
+            width: 48px; height: 48px; background: var(--color-primary); color: white;
+            border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: var(--text-lg); margin: 0 auto var(--space-4);
         }
-        .testimonial-text { font-style: italic; color: var(--color-text); margin-bottom: var(--space-4); }
-        .testimonial-author { font-size: var(--text-sm); font-weight: 600; color: var(--color-primary); }
+        .step-card h4 { margin-bottom: var(--space-2); }
+        .step-card p { font-size: var(--text-sm); color: var(--color-text-secondary); margin: 0; }
+        .step-card::after {
+            content: ''; display: block; width: 40px; height: 3px;
+            background: var(--color-primary); margin: var(--space-4) auto 0; border-radius: var(--radius-full);
+        }
+        
+        /* Gear cards */
+        .gear-card {
+            border-radius: var(--radius-lg); padding: var(--space-6); text-align: center;
+            min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .gear-card.gear-1 { background: var(--color-surface); border: 2px solid var(--color-gear-1); color: var(--color-text); }
+        .gear-card.gear-2 { background: var(--color-gear-2); color: white; }
+        .gear-card.gear-3 { background: var(--color-gear-3); color: white; }
+        .gear-card.gear-4 { background: var(--color-gear-4); color: white; }
+        .gear-card-label { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.7; margin-bottom: var(--space-2); }
+        .gear-card h4 { font-size: var(--text-xl); margin-bottom: var(--space-2); color: inherit; }
+        .gear-card p { font-size: var(--text-sm); opacity: 0.85; margin: 0; }
+        .gear-dashes { display: flex; justify-content: center; gap: 4px; margin-top: var(--space-4); }
+        .gear-dash { width: 24px; height: 4px; border-radius: var(--radius-full); background: currentColor; opacity: 0.2; }
+        .gear-dash.filled { opacity: 1; }
+        
+        /* Tab pills */
+        .tab-pills { display: flex; gap: var(--space-2); margin-bottom: var(--space-8); flex-wrap: wrap; }
+        .tab-pill {
+            padding: var(--space-2) var(--space-4); border-radius: var(--radius-full);
+            font-size: var(--text-sm); font-weight: 500; background: var(--color-bg-alt);
+            color: var(--color-text-secondary); border: none; cursor: pointer; transition: all 0.2s;
+        }
+        .tab-pill.active, .tab-pill:hover { background: var(--color-primary); color: white; }
+        
+        /* Case cards */
+        .case-card {
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow 0.2s;
+        }
+        .case-card:hover { box-shadow: var(--shadow-lg); }
+        .case-card-image {
+            height: 180px; background: var(--color-bg-alt); display: flex;
+            align-items: center; justify-content: center; color: var(--color-text-light); font-size: var(--text-sm);
+        }
+        .case-card-content { padding: var(--space-6); }
+        .case-card-tag {
+            display: inline-block; font-size: var(--text-xs); font-weight: 600;
+            color: var(--color-primary); background: var(--color-bg-teal-light);
+            padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); margin-bottom: var(--space-3);
+        }
+        .case-card h4 { margin-bottom: var(--space-2); }
+        .case-card p { font-size: var(--text-sm); color: var(--color-text-secondary); }
+        .case-card-link { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); font-weight: 600; color: var(--color-primary); margin-top: var(--space-3); }
+        
+        /* Check lists */
+        .check-list { list-style: none; }
+        .check-list li {
+            padding: var(--space-3) 0; padding-left: var(--space-8); position: relative;
+            border-bottom: 1px solid var(--color-border-light); font-size: var(--text-sm); color: var(--color-text-secondary);
+        }
+        .check-list li:last-child { border-bottom: none; }
+        .check-list li::before { position: absolute; left: 0; font-weight: 700; }
+        .check-list.positive li::before { content: '✓'; color: var(--color-primary); }
+        .check-list.negative li::before { content: '✕'; color: var(--color-text-light); }
+        
+        /* Booking */
+        .booking-section { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); align-items: start; }
+        .booking-text h2 { margin-bottom: var(--space-4); }
+        .booking-text h3 { font-family: var(--font-sans); color: var(--color-primary); margin-bottom: var(--space-4); }
+        .booking-text p { color: var(--color-text-secondary); }
+        .booking-text::before {
+            content: ''; display: block; width: 60px; height: 4px;
+            background: var(--color-primary); border-radius: var(--radius-full); margin-bottom: var(--space-6);
+        }
+        .booking-widget {
+            background: var(--color-surface); border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg); padding: var(--space-8); box-shadow: var(--shadow);
+        }
+        .booking-widget-header {
+            display: flex; align-items: center; gap: var(--space-4);
+            margin-bottom: var(--space-6); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border-light);
+        }
+        .booking-widget-avatar {
+            width: 56px; height: 56px; border-radius: var(--radius-full);
+            background: var(--color-primary); color: white; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: var(--text-lg);
+        }
+        .booking-widget-header h4 { margin: 0; }
+        .booking-widget-header p { font-size: var(--text-sm); color: var(--color-text-light); margin: 0; }
+        .booking-widget-meta { display: flex; gap: var(--space-6); margin-bottom: var(--space-6); font-size: var(--text-sm); color: var(--color-text-secondary); }
         
         /* Footer */
-        .site-footer {
-            background: var(--color-primary); color: white;
-            padding: var(--space-12) 0 var(--space-6); margin-top: var(--space-16);
+        .site-footer { background: var(--color-gear-4); color: white; padding: var(--space-16) 0 var(--space-8); }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-12); margin-bottom: var(--space-12); }
+        .site-footer h4 {
+            color: white; font-family: var(--font-sans); font-size: var(--text-sm);
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: var(--space-4);
         }
-        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-12); margin-bottom: var(--space-8); }
-        .site-footer h4 { color: white; font-size: var(--text-base); margin-bottom: var(--space-4); }
-        .site-footer a { color: rgba(255,255,255,0.8); font-size: var(--text-sm); }
-        .site-footer a:hover { color: var(--color-accent); }
+        .site-footer a { color: rgba(255,255,255,0.7); font-size: var(--text-sm); }
+        .site-footer a:hover { color: var(--color-primary-lighter); }
         .site-footer ul { list-style: none; }
         .site-footer li { margin-bottom: var(--space-2); }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--space-6);
-            text-align: center; font-size: var(--text-sm); color: rgba(255,255,255,0.6);
-        }
+        .site-footer p { color: rgba(255,255,255,0.7); font-size: var(--text-sm); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: var(--space-6); text-align: center; font-size: var(--text-sm); color: rgba(255,255,255,0.5); }
         
         @media (max-width: 768px) {
             .main-nav { display: none; }
-            .hero .container { grid-template-columns: 1fr; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .hero { grid-template-columns: 1fr; }
+            .hero-content { padding: var(--space-12) var(--space-6); }
+            .hero-content h1 { font-size: var(--text-3xl); }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .booking-section { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; gap: var(--space-8); }
-            h1 { font-size: var(--text-2xl); }
-            h2 { font-size: var(--text-xl); }
+            h1 { font-size: var(--text-3xl); }
+            h2 { font-size: var(--text-2xl); }
         }
     </style>
 </head>
 <body>
 
     <div class="preview-banner">
-        📋 PREVIEW – Sådan ser det nye Momentus Shift theme ud
+        📋 PREVIEW v2 – Baseret på praktikantens design (lys/teal)
     </div>
 
     <header class="site-header">
         <div class="container">
             <div class="header-inner">
-                <a href="#" class="site-logo">Momentus Shift</a>
+                <a href="#" class="site-logo">SHIFT</a>
                 <nav class="main-nav">
                     <ul>
                         <li class="current-menu-item"><a href="#">Hjem</a></li>
-                        <li><a href="#">Om</a></li>
+                        <li><a href="#">Om Momentus Shift</a></li>
                         <li class="menu-item-has-children">
-                            <a href="#">Ydelser ▾</a>
+                            <a href="#">Forløb ▾</a>
                             <ul class="sub-menu">
-                                <li><a href="#">Ledere</a></li>
-                                <li><a href="#">Specialister</a></li>
+                                <li><a href="#">Lederudvikling</a></li>
+                                <li><a href="#">Samarbejde</a></li>
                                 <li><a href="#">Organisationsudvikling</a></li>
                             </ul>
                         </li>
-                        <li><a href="#">Cases</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#" class="nav-cta">Book samtale</a></li>
+                        <li><a href="#">Vidensbank</a></li>
+                        <li><a href="#" class="nav-cta">Kontakt</a></li>
                     </ul>
                 </nav>
             </div>
@@ -240,85 +341,299 @@
     </header>
 
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Gennemslagskraft for ledere, specialister og organisationer</h1>
-                <p class="hero-subtitle">
-                    Momentus Shift hjælper eksperter, ledere og organisationer med at omsætte deres dybeste viden og vigtigste visioner til målbar værdi og varig forandring
-                </p>
-                <div class="hero-buttons">
-                    <a href="#" class="btn btn-accent">Book en aftale</a>
-                    <a href="#" class="btn btn-outline" style="border-color: white; color: white;">Læs mere</a>
-                </div>
+        <div class="hero-content">
+            <span class="eyebrow">Shift dit momentum · til centerchefer og afdelingsledere i kommuner</span>
+            <h1>Få dit team til at trække i samme retning, så beslutninger bliver til handling</h1>
+            <p class="hero-subtitle">Vi faciliterer trygge forløb, hvor alle er med, og giver værktøjer, I kan bruge dagen efter.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary btn-lg">Book en aftale ›</a>
+                <a href="#" class="btn btn-outline btn-lg">Se de tre forløb</a>
             </div>
-            <div class="hero-image">
-                <span>📷 Billede af Anders Greis</span>
+        </div>
+        <div class="hero-image">
+            <span>📷 Billede af Anders Greis</span>
+        </div>
+    </section>
+
+    <section class="logo-strip">
+        <div class="container">
+            <div class="logo-strip-inner">
+                <span style="color: var(--color-text-light); font-size: var(--text-sm);">Hillerød Kommune</span>
+                <span style="color: var(--color-text-light); font-size: var(--text-sm);">Hørsholm Kommune</span>
+                <span style="color: var(--color-text-light); font-size: var(--text-sm);">Albertslund Kommune</span>
+                <span style="color: var(--color-text-light); font-size: var(--text-sm);">Røde Kors</span>
+                <span style="color: var(--color-text-light); font-size: var(--text-sm);">Udlændinge- og Integrationsministeriet</span>
+                <span style="color: var(--color-text-light); font-size: var(--text-sm);">BII</span>
             </div>
         </div>
     </section>
 
     <section class="section">
         <div class="container">
-            <div class="section-header">
-                <h2>Momentus Shift hjælper</h2>
-                <p>Specialister, ledere og organisationer med at styrke deres gennemslagskraft</p>
+            <div class="section-header centered">
+                <h2>Tre forløb, du kan sige ja til</h2>
+                <p>Vi arbejder med fire gear: 1) kende, 2) kunne, 3) beherske, 4) mestre.</p>
             </div>
             <div class="grid grid-3">
-                <div class="card">
-                    <div class="card-icon">👔</div>
-                    <h3>Ledere & Ledelse</h3>
-                    <p>Har du gennemslagskraft som leder? Vi træner din evne til at kommunikere visioner og skabe følgeskab.</p>
-                    <a href="#" class="btn btn-primary" style="margin-top: var(--space-4);">Læs mere</a>
+                <div class="forloeb-card">
+                    <div class="forloeb-card-header">
+                        <h3>Lederudvikling</h3>
+                        <p>Til ledere og ledergrupper</p>
+                    </div>
+                    <ul>
+                        <li>Facilitering af ledelsesdage og topmøder</li>
+                        <li>Træning i kommunikation og beslutninger</li>
+                        <li>Individuel sparring</li>
+                    </ul>
+                    <div class="gear-progress">
+                        <div class="gear-progress-bar">
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment"></div>
+                        </div>
+                        <span class="gear-progress-label">Gear 1 til 3: kende til beherske</span>
+                    </div>
+                    <div class="forloeb-price">Fra [pris] kr.</div>
                 </div>
-                <div class="card">
-                    <div class="card-icon">🔬</div>
-                    <h3>Specialister & Teams</h3>
-                    <p>Effektiv kommunikation i teams. Gør din viden tilgængelig og skab resultater gennem klar formidling.</p>
-                    <a href="#" class="btn btn-primary" style="margin-top: var(--space-4);">Læs mere</a>
+                <div class="forloeb-card">
+                    <div class="forloeb-card-header">
+                        <h3>Samarbejde internt og eksternt</h3>
+                        <p>Til teams, afdelinger og partnere</p>
+                    </div>
+                    <ul>
+                        <li>Workshops og procesdesign</li>
+                        <li>Fælles aftaler og fælles sprog</li>
+                        <li>Opfølgning i hverdagen</li>
+                    </ul>
+                    <div class="gear-progress">
+                        <div class="gear-progress-bar">
+                            <div class="gear-segment"></div>
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment"></div>
+                        </div>
+                        <span class="gear-progress-label">Gear 2 til 3: kunne til beherske</span>
+                    </div>
+                    <div class="forloeb-price">Fra [pris] kr.</div>
                 </div>
-                <div class="card">
-                    <div class="card-icon">🏢</div>
-                    <h3>Organisationsudvikling</h3>
-                    <p>Udvikling båret af kommunikation. Vi hjælper organisationer med at navigere forandringer.</p>
-                    <a href="#" class="btn btn-primary" style="margin-top: var(--space-4);">Læs mere</a>
+                <div class="forloeb-card">
+                    <div class="forloeb-card-header">
+                        <h3>Udviklingsforløb for organisationen</h3>
+                        <p>Til ledelser med en strategi eller forandring</p>
+                    </div>
+                    <ul>
+                        <li>Et forløb over flere måneder</li>
+                        <li>Afklaring, design, gennemførelse og opfølgning</li>
+                        <li>Ledergruppe og medarbejdere med</li>
+                    </ul>
+                    <div class="gear-progress">
+                        <div class="gear-progress-bar">
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment filled"></div>
+                            <div class="gear-segment filled"></div>
+                        </div>
+                        <span class="gear-progress-label">Gear 1 til 4: kende til mestre</span>
+                    </div>
+                    <div class="forloeb-price">Fra [pris] kr.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="background: var(--color-surface);">
+    <section class="section section-alt">
         <div class="container">
+            <div class="section-header centered">
+                <h2>Samme fire trin, hver gang</h2>
+            </div>
+            <div class="grid grid-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Afklaring</h4>
+                    <p>Et gratis, uforpligtende møde om, hvor I står.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Tilpasning</h4>
+                    <p>Forløbet tilpasses jeres team og situation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Gennemførelse</h4>
+                    <p>Workshops, træning og facilitering.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h4>Opfølgning</h4>
+                    <p>Evaluering før og efter og forslag til næste skridt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header centered">
+                <h2>Hvor står jeres team i dag?</h2>
+                <p>Fire gear fra "kende" til "mestre" – vi møder jer, hvor I er.</p>
+            </div>
+            <div class="grid grid-4">
+                <div class="gear-card gear-1">
+                    <div>
+                        <div class="gear-card-label">Gear 1</div>
+                        <h4>Kende</h4>
+                        <p>Vi ved, hvad der skal besluttes og gøres.</p>
+                    </div>
+                    <div class="gear-dashes">
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash"></div>
+                        <div class="gear-dash"></div>
+                        <div class="gear-dash"></div>
+                    </div>
+                </div>
+                <div class="gear-card gear-2">
+                    <div>
+                        <div class="gear-card-label">Gear 2</div>
+                        <h4>Kunne</h4>
+                        <p>Vi kan gøre det med støtte og i trygge rammer.</p>
+                    </div>
+                    <div class="gear-dashes">
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash"></div>
+                        <div class="gear-dash"></div>
+                    </div>
+                </div>
+                <div class="gear-card gear-3">
+                    <div>
+                        <div class="gear-card-label">Gear 3</div>
+                        <h4>Beherske</h4>
+                        <p>Vi gør det i hverdagen, også når det er svært.</p>
+                    </div>
+                    <div class="gear-dashes">
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash"></div>
+                    </div>
+                </div>
+                <div class="gear-card gear-4">
+                    <div>
+                        <div class="gear-card-label">Gear 4</div>
+                        <h4>Mestre</h4>
+                        <p>Vi hjælper andre med at gøre det.</p>
+                    </div>
+                    <div class="gear-dashes">
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash filled"></div>
+                        <div class="gear-dash filled"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt">
+        <div class="container">
+            <span class="eyebrow">Kunder og cases</span>
             <div class="section-header">
-                <h2>Det siger kunderne</h2>
+                <h2>Hvad vi har lavet sammen</h2>
+                <p>Typisk fra gear 2 til gear 3.</p>
+            </div>
+            <div class="tab-pills">
+                <button class="tab-pill">Lederudvikling</button>
+                <button class="tab-pill active">Samarbejde</button>
+                <button class="tab-pill">Udviklingsforløb</button>
+            </div>
+            <div class="grid grid-3">
+                <div class="case-card">
+                    <div class="case-card-image">📷 Case-billede</div>
+                    <div class="case-card-content">
+                        <span class="case-card-tag">Kommune</span>
+                        <h4>Topmøde, Kalundborg Kommune</h4>
+                        <p>Facilitering af strategisk topmøde for ledergruppen.</p>
+                        <a href="#" class="case-card-link">Læs casen →</a>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-card-image">📷 Case-billede</div>
+                    <div class="case-card-content">
+                        <span class="case-card-tag">Kommune</span>
+                        <h4>Bæredygtig Frivillighed</h4>
+                        <p>Udviklingsforløb for frivilligområdet i Kalundborg.</p>
+                        <a href="#" class="case-card-link">Læs casen →</a>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-card-image">📷 Case-billede</div>
+                    <div class="case-card-content">
+                        <span class="case-card-tag">Ministerium</span>
+                        <h4>Koncern HR, UIM</h4>
+                        <p>Lederudvikling for Koncern HR i Udlændinge- og Integrationsministeriet.</p>
+                        <a href="#" class="case-card-link">Læs casen →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-header centered">
+                <h2>Og hvem det ikke er til</h2>
             </div>
             <div class="grid grid-2">
-                <div class="testimonial">
-                    <p class="testimonial-text">"Anders er en fremragende formidler og skaber øjeblikkeligt tillid til de folk, han arbejder med. Han kommer med relevante værktøjer, der kan bruges fremadrettet."</p>
-                    <p class="testimonial-author">— Leder, BioInnovation Institute</p>
+                <div>
+                    <h3 style="color: var(--color-primary); margin-bottom: var(--space-4);">Det er til jer, hvis...</h3>
+                    <ul class="check-list positive">
+                        <li>I vil have et team, der trækker i samme retning</li>
+                        <li>I er klar til at arbejde med jeres samarbejde</li>
+                        <li>I vil have konkrete værktøjer, I kan bruge med det samme</li>
+                        <li>I værdsætter trygge rammer og ærlig dialog</li>
+                    </ul>
                 </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"Vi hyrede Anders til at løfte vores arbejde med frivillige. Han gav os et kæmpe løft og formåede at gøre oplægget relaterbart."</p>
-                    <p class="testimonial-author">— Kalundborg Kommune</p>
-                </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"Anders fra Momentus Shift kan det der med at gøre dig skarp, så du får noget ud af din kommunikation. Han kan få dig til at brænde igennem."</p>
-                    <p class="testimonial-author">— Specialist, privat virksomhed</p>
-                </div>
-                <div class="testimonial">
-                    <p class="testimonial-text">"Samarbejdet med Anders Greis har været tillidsfuldt og præget af høj faglighed og ærlighed. Anders er god til at lytte og kommer med gode værktøjer."</p>
-                    <p class="testimonial-author">— Leder, offentlig organisation</p>
+                <div>
+                    <h3 style="color: var(--color-text-light); margin-bottom: var(--space-4);">Det er ikke til jer, hvis...</h3>
+                    <ul class="check-list negative">
+                        <li>I leder efter et hurtigt fix uden opfølgning</li>
+                        <li>I ikke er klar til at involvere hele teamet</li>
+                        <li>I forventer, at konsulenten "fixer" alt for jer</li>
+                        <li>I ikke har tid til at prioritere forløbet</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section" style="background: var(--color-primary); color: white; text-align: center;">
+    <section class="section section-alt">
         <div class="container">
-            <h2 style="color: white; margin-bottom: var(--space-4);">Klar til at styrke din gennemslagskraft?</h2>
-            <p style="color: rgba(255,255,255,0.9); margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">
-                Book en gratis og uforpligtende samtale, hvor vi kan tale om dine udfordringer og muligheder.
-            </p>
-            <a href="#" class="btn btn-accent" style="font-size: var(--text-base); padding: var(--space-4) var(--space-8);">Book en gratis samtale</a>
+            <div class="booking-section">
+                <div class="booking-text">
+                    <h2>Book et møde</h2>
+                    <h3>Hvilket gear står jeres team i?</h3>
+                    <p>Book et gratis online møde. Så finder vi sammen ud af, hvor I står, og hvilket forløb der passer.</p>
+                    <p>Mødet foregår online, og det er helt uforpligtende.</p>
+                </div>
+                <div class="booking-widget">
+                    <div class="booking-widget-header">
+                        <div class="booking-widget-avatar">AG</div>
+                        <div>
+                            <h4>Anders Greis</h4>
+                            <p>Samarbejdsmøde - online</p>
+                        </div>
+                    </div>
+                    <div class="booking-widget-meta">
+                        <span>🕐 30 min</span>
+                        <span>💻 Microsoft Teams</span>
+                    </div>
+                    <p style="font-size: var(--text-sm); color: var(--color-text-light); margin-bottom: var(--space-4);">
+                        Find en tid i kalenderen til et online møde.
+                    </p>
+                    <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">Åbn booking-kalender →</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -327,28 +642,23 @@
             <div class="footer-grid">
                 <div>
                     <h4>Momentus Shift</h4>
-                    <p style="color: rgba(255,255,255,0.8); font-size: var(--text-sm); margin-bottom: var(--space-4);">
-                        Gennemslagskraft for ledere, specialister og organisationer
-                    </p>
-                    <p style="color: rgba(255,255,255,0.6); font-size: var(--text-sm);">
-                        Anders Greis<br>Facilitator, konsulent og retoriker
-                    </p>
+                    <p style="margin-bottom: var(--space-4);">Vi faciliterer trygge forløb, hvor alle er med, og giver værktøjer, I kan bruge dagen efter.</p>
+                    <p>Anders Greis<br>Facilitator, konsulent og retoriker</p>
                 </div>
                 <div>
-                    <h4>Ydelser</h4>
+                    <h4>Forløb</h4>
                     <ul>
-                        <li><a href="#">Ledere</a></li>
-                        <li><a href="#">Specialister</a></li>
+                        <li><a href="#">Lederudvikling</a></li>
+                        <li><a href="#">Samarbejde</a></li>
                         <li><a href="#">Organisationsudvikling</a></li>
-                        <li><a href="#">Vidensbank</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4>Kontakt</h4>
                     <ul>
-                        <li><a href="#">Book en samtale</a></li>
+                        <li><a href="#">Book et møde</a></li>
                         <li><a href="#">Om Anders</a></li>
-                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Vidensbank</a></li>
                     </ul>
                 </div>
             </div>

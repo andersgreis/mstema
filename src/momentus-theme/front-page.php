@@ -1,111 +1,343 @@
 <?php
 /**
  * Template for the front page
+ * Design baseret på praktikantens PDF-mockup
  */
 get_header();
 ?>
 
-<!-- Hero Section -->
+<!-- Hero Section - Split layout -->
 <section class="hero">
-    <div class="container">
-        <div class="hero-content">
-            <h1>Gennemslagskraft for ledere, specialister og organisationer</h1>
-            <p class="hero-subtitle">
-                Momentus Shift hjælper eksperter, ledere og organisationer med at omsætte deres dybeste viden og vigtigste visioner til målbar værdi og varig forandring
-            </p>
-            <div class="hero-buttons">
-                <a href="<?php echo esc_url(home_url('/kontakt')); ?>" class="btn btn-accent">Book en aftale</a>
-                <a href="<?php echo esc_url(home_url('/om-mig')); ?>" class="btn btn-outline" style="border-color: white; color: white;">Læs mere</a>
-            </div>
+    <div class="hero-content">
+        <span class="eyebrow">Shift dit momentum · til centerchefer og afdelingsledere i kommuner</span>
+        <h1>Få dit team til at trække i samme retning, så beslutninger bliver til handling</h1>
+        <p class="hero-subtitle">
+            Vi faciliterer trygge forløb, hvor alle er med, og giver værktøjer, I kan bruge dagen efter.
+        </p>
+        <div class="hero-buttons">
+            <a href="<?php echo esc_url(home_url('/kontakt')); ?>" class="btn btn-primary btn-lg">Book en aftale ›</a>
+            <a href="#forloeb" class="btn btn-outline btn-lg">Se de tre forløb</a>
         </div>
-        <div class="hero-image">
+    </div>
+    <div class="hero-image">
+        <?php if (has_post_thumbnail()) : ?>
+            <?php the_post_thumbnail('full'); ?>
+        <?php else : ?>
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/anders-greis.png'); ?>" 
-                 alt="Anders Greis - Facilitator, konsulent og retoriker"
-                 onerror="this.style.display='none'">
+                 alt="Anders Greis" 
+                 onerror="this.parentElement.innerHTML='<span style="color: var(--color-text-light);">📷 Billede af Anders Greis</span>'">
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- Logo Strip -->
+<section class="logo-strip">
+    <div class="container">
+        <div class="logo-strip-inner">
+            <span style="color: var(--color-text-light); font-size: var(--text-sm);">Hillerød Kommune</span>
+            <span style="color: var(--color-text-light); font-size: var(--text-sm);">Hørsholm Kommune</span>
+            <span style="color: var(--color-text-light); font-size: var(--text-sm);">Albertslund Kommune</span>
+            <span style="color: var(--color-text-light); font-size: var(--text-sm);">Røde Kors</span>
+            <span style="color: var(--color-text-light); font-size: var(--text-sm);">Udlændinge- og Integrationsministeriet</span>
+            <span style="color: var(--color-text-light); font-size: var(--text-sm);">BII</span>
         </div>
     </div>
 </section>
 
-<!-- Services Section -->
-<section class="section">
+<!-- Tre forløb Section -->
+<section class="section" id="forloeb">
     <div class="container">
-        <div class="section-header">
-            <h2>Momentus Shift hjælper</h2>
-            <p>Specialister, ledere og organisationer med at styrke deres gennemslagskraft</p>
+        <div class="section-header centered">
+            <h2>Tre forløb, du kan sige ja til</h2>
+            <p>Vi arbejder med fire gear: 1) kende, 2) kunne, 3) beherske, 4) mestre. Forskellige forløb bringer jer til forskellige gear.</p>
         </div>
         
         <div class="grid grid-3">
-            <div class="card">
-                <div class="card-icon">👔</div>
-                <h3>Ledere & Ledelse</h3>
-                <p>Har du gennemslagskraft som leder? Vi træner din evne til at kommunikere visioner og skabe følgeskab.</p>
-                <a href="<?php echo esc_url(home_url('/ledere')); ?>" class="btn btn-primary" style="margin-top: var(--space-4);">Læs mere</a>
+            <!-- Forløb 1: Lederudvikling -->
+            <div class="forloeb-card">
+                <div class="forloeb-card-header">
+                    <h3>Lederudvikling</h3>
+                    <p>Til ledere og ledergrupper</p>
+                </div>
+                <ul>
+                    <li>Facilitering af ledelsesdage og topmøder</li>
+                    <li>Træning i kommunikation og beslutninger</li>
+                    <li>Individuel sparring</li>
+                </ul>
+                <div class="gear-progress">
+                    <div class="gear-progress-bar">
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment"></div>
+                    </div>
+                    <span class="gear-progress-label">Gear 1 til 3: kende til beherske</span>
+                </div>
+                <div class="forloeb-price">Fra [pris] kr.</div>
             </div>
             
-            <div class="card">
-                <div class="card-icon">🔬</div>
-                <h3>Specialister & Teams</h3>
-                <p>Effektiv kommunikation i teams. Gør din viden tilgængelig og skab resultater gennem klar formidling.</p>
-                <a href="<?php echo esc_url(home_url('/specialister')); ?>" class="btn btn-primary" style="margin-top: var(--space-4);">Læs mere</a>
+            <!-- Forløb 2: Samarbejde -->
+            <div class="forloeb-card">
+                <div class="forloeb-card-header">
+                    <h3>Samarbejde internt og eksternt</h3>
+                    <p>Til teams, afdelinger og partnere</p>
+                </div>
+                <ul>
+                    <li>Workshops og procesdesign</li>
+                    <li>Fælles aftaler og fælles sprog</li>
+                    <li>Opfølgning i hverdagen</li>
+                </ul>
+                <div class="gear-progress">
+                    <div class="gear-progress-bar">
+                        <div class="gear-segment"></div>
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment"></div>
+                    </div>
+                    <span class="gear-progress-label">Gear 2 til 3: kunne til beherske</span>
+                </div>
+                <div class="forloeb-price">Fra [pris] kr.</div>
             </div>
             
-            <div class="card">
-                <div class="card-icon">🏢</div>
-                <h3>Organisationsudvikling</h3>
-                <p>Udvikling båret af kommunikation. Vi hjælper organisationer med at navigere forandringer.</p>
-                <a href="<?php echo esc_url(home_url('/organisationsudvikling')); ?>" class="btn btn-primary" style="margin-top: var(--space-4);">Læs mere</a>
+            <!-- Forløb 3: Organisationsudvikling -->
+            <div class="forloeb-card">
+                <div class="forloeb-card-header">
+                    <h3>Udviklingsforløb for organisationen</h3>
+                    <p>Til ledelser med en strategi eller forandring</p>
+                </div>
+                <ul>
+                    <li>Et forløb over flere måneder</li>
+                    <li>Afklaring, design, gennemførelse og opfølgning</li>
+                    <li>Ledergruppe og medarbejdere med</li>
+                </ul>
+                <div class="gear-progress">
+                    <div class="gear-progress-bar">
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment filled"></div>
+                        <div class="gear-segment filled"></div>
+                    </div>
+                    <span class="gear-progress-label">Gear 1 til 4: kende til mestre</span>
+                </div>
+                <div class="forloeb-price">Fra [pris] kr.</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Testimonials Section -->
-<section class="section" style="background: var(--color-surface);">
+<!-- Fire trin Section -->
+<section class="section section-alt">
     <div class="container">
+        <div class="section-header centered">
+            <h2>Samme fire trin, hver gang</h2>
+        </div>
+        
+        <div class="grid grid-4">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h4>Afklaring</h4>
+                <p>Et gratis, uforpligtende møde om, hvor I står.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h4>Tilpasning</h4>
+                <p>Forløbet tilpasses jeres team og situation.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h4>Gennemførelse</h4>
+                <p>Workshops, træning og facilitering.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h4>Opfølgning</h4>
+                <p>Evaluering før og efter og forslag til næste skridt.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gear Model Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header centered">
+            <h2>Hvor står jeres team i dag?</h2>
+            <p>Fire gear fra "kende" til "mestre" – vi møder jer, hvor I er.</p>
+        </div>
+        
+        <div class="grid grid-4">
+            <div class="gear-card gear-1">
+                <div>
+                    <div class="gear-card-label">Gear 1</div>
+                    <h4>Kende</h4>
+                    <p>Vi ved, hvad der skal besluttes og gøres.</p>
+                </div>
+                <div class="gear-dashes">
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash"></div>
+                    <div class="gear-dash"></div>
+                    <div class="gear-dash"></div>
+                </div>
+            </div>
+            
+            <div class="gear-card gear-2">
+                <div>
+                    <div class="gear-card-label">Gear 2</div>
+                    <h4>Kunne</h4>
+                    <p>Vi kan gøre det med støtte og i trygge rammer.</p>
+                </div>
+                <div class="gear-dashes">
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash"></div>
+                    <div class="gear-dash"></div>
+                </div>
+            </div>
+            
+            <div class="gear-card gear-3">
+                <div>
+                    <div class="gear-card-label">Gear 3</div>
+                    <h4>Beherske</h4>
+                    <p>Vi gør det i hverdagen, også når det er svært.</p>
+                </div>
+                <div class="gear-dashes">
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash"></div>
+                </div>
+            </div>
+            
+            <div class="gear-card gear-4">
+                <div>
+                    <div class="gear-card-label">Gear 4</div>
+                    <h4>Mestre</h4>
+                    <p>Vi hjælper andre med at gøre det.</p>
+                </div>
+                <div class="gear-dashes">
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash filled"></div>
+                    <div class="gear-dash filled"></div>
+                </div>
+            </div>
+        </div>
+        
+        <p style="text-align: center; margin-top: var(--space-8); color: var(--color-text-secondary); font-size: var(--text-sm);">
+            Start med Lederudvikling eller Udviklingsforløb for organisationen. Første skridt er et gratis afklaringsmøde.
+        </p>
+    </div>
+</section>
+
+<!-- Cases Section -->
+<section class="section section-alt">
+    <div class="container">
+        <span class="eyebrow">Kunder og cases</span>
         <div class="section-header">
-            <h2>Det siger kunderne</h2>
+            <h2>Hvad vi har lavet sammen</h2>
+            <p>Typisk fra gear 2 til gear 3.</p>
+        </div>
+        
+        <div class="tab-pills">
+            <button class="tab-pill">Lederudvikling</button>
+            <button class="tab-pill active">Samarbejde</button>
+            <button class="tab-pill">Udviklingsforløb</button>
+        </div>
+        
+        <div class="grid grid-3">
+            <div class="case-card">
+                <div class="case-card-image">📷 Case-billede</div>
+                <div class="case-card-content">
+                    <span class="case-card-tag">Kommune</span>
+                    <h4>Topmøde, Kalundborg Kommune</h4>
+                    <p>Facilitering af strategisk topmøde for ledergruppen.</p>
+                    <a href="#" class="case-card-link">Læs casen →</a>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-card-image">📷 Case-billede</div>
+                <div class="case-card-content">
+                    <span class="case-card-tag">Kommune</span>
+                    <h4>Bæredygtig Frivillighed</h4>
+                    <p>Udviklingsforløb for frivilligområdet i Kalundborg.</p>
+                    <a href="#" class="case-card-link">Læs casen →</a>
+                </div>
+            </div>
+            
+            <div class="case-card">
+                <div class="case-card-image">📷 Case-billede</div>
+                <div class="case-card-content">
+                    <span class="case-card-tag">Ministerium</span>
+                    <h4>Koncern HR, UIM</h4>
+                    <p>Lederudvikling for Koncern HR i Udlændinge- og Integrationsministeriet.</p>
+                    <a href="#" class="case-card-link">Læs casen →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Til jer / Ikke til jer Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header centered">
+            <h2>Og hvem det ikke er til</h2>
         </div>
         
         <div class="grid grid-2">
-            <div class="testimonial">
-                <p class="testimonial-text">
-                    "Anders er en fremragende formidler og skaber øjeblikkeligt tillid til de folk, han arbejder med. Han kommer med relevante værktøjer, der kan bruges fremadrettet."
-                </p>
-                <p class="testimonial-author">— Leder, BioInnovation Institute</p>
+            <div>
+                <h3 style="color: var(--color-primary); margin-bottom: var(--space-4);">Det er til jer, hvis...</h3>
+                <ul class="check-list positive">
+                    <li>I vil have et team, der trækker i samme retning</li>
+                    <li>I er klar til at arbejde med jeres samarbejde</li>
+                    <li>I vil have konkrete værktøjer, I kan bruge med det samme</li>
+                    <li>I værdsætter trygge rammer og ærlig dialog</li>
+                </ul>
             </div>
-            
-            <div class="testimonial">
-                <p class="testimonial-text">
-                    "Vi hyrede Anders til at løfte vores arbejde med frivillige. Han gav os et kæmpe løft og formåede at gøre oplægget relaterbart."
-                </p>
-                <p class="testimonial-author">— Kalundborg Kommune</p>
-            </div>
-            
-            <div class="testimonial">
-                <p class="testimonial-text">
-                    "Anders fra Momentus Shift kan det der med at gøre dig skarp, så du får noget ud af din kommunikation. Han kan få dig til at brænde igennem."
-                </p>
-                <p class="testimonial-author">— Specialist, privat virksomhed</p>
-            </div>
-            
-            <div class="testimonial">
-                <p class="testimonial-text">
-                    "Samarbejdet med Anders Greis har været tillidsfuldt og præget af høj faglighed og ærlighed. Anders er god til at lytte og kommer med gode værktøjer."
-                </p>
-                <p class="testimonial-author">— Leder, offentlig organisation</p>
+            <div>
+                <h3 style="color: var(--color-text-light); margin-bottom: var(--space-4);">Det er ikke til jer, hvis...</h3>
+                <ul class="check-list negative">
+                    <li>I leder efter et hurtigt fix uden opfølgning</li>
+                    <li>I ikke er klar til at involvere hele teamet</li>
+                    <li>I forventer, at konsulenten "fixer" alt for jer</li>
+                    <li>I ikke har tid til at prioritere forløbet</li>
+                </ul>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CTA Section -->
-<section class="section" style="background: var(--color-primary); color: white; text-align: center;">
+<!-- Booking Section -->
+<section class="section section-alt" id="booking">
     <div class="container">
-        <h2 style="color: white; margin-bottom: var(--space-4);">Klar til at styrke din gennemslagskraft?</h2>
-        <p style="color: rgba(255,255,255,0.9); margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">
-            Book en gratis og uforpligtende samtale, hvor vi kan tale om dine udfordringer og muligheder.
-        </p>
-        <a href="<?php echo esc_url(home_url('/kontakt')); ?>" class="btn btn-accent" style="font-size: var(--text-base); padding: var(--space-4) var(--space-8);">Book en gratis samtale</a>
+        <div class="booking-section">
+            <div class="booking-text">
+                <h2>Book et møde</h2>
+                <h3>Hvilket gear står jeres team i?</h3>
+                <p>Book et gratis online møde. Så finder vi sammen ud af, hvor I står, og hvilket forløb der passer.</p>
+                <p>Mødet foregår online, og det er helt uforpligtende.</p>
+            </div>
+            <div class="booking-widget">
+                <div class="booking-widget-header">
+                    <div class="booking-widget-avatar">AG</div>
+                    <div>
+                        <h4>Anders Greis</h4>
+                        <p>Samarbejdsmøde - online</p>
+                    </div>
+                </div>
+                <div class="booking-widget-meta">
+                    <span>🕐 30 min</span>
+                    <span>💻 Microsoft Teams</span>
+                </div>
+                <p style="font-size: var(--text-sm); color: var(--color-text-light); margin-bottom: var(--space-4);">
+                    Find en tid i kalenderen til et online møde.
+                </p>
+                <a href="<?php echo esc_url(home_url('/kontakt')); ?>" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    Åbn booking-kalender →
+                </a>
+            </div>
+        </div>
     </div>
 </section>
 

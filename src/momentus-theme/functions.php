@@ -39,10 +39,10 @@ add_action('after_setup_theme', 'momentus_shift_setup');
 
 // Enqueue scripts and styles
 function momentus_shift_scripts() {
-    // Google Fonts - Inter
+    // Google Fonts - Inter + Source Serif 4
     wp_enqueue_style(
         'momentus-fonts',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+        'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap',
         array(),
         null
     );
