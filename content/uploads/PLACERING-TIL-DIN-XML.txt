@@ -1,0 +1,9 @@
+Placér din XML-fil i denne mappe (content/uploads/)
+
+Eksempel:
+  content/uploads/sitemap.xml
+  content/uploads/content-export.xml
+  content/uploads/dit-filnavn.xml
+
+Når du har uploadet filen via GitHubs web-interface,
+giv mig besked, så kigger jeg på den og går i gang med at bygge siden.
